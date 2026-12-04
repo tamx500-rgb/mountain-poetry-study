@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十課：山中寄情 — 唐詩互動學習</title>
+<meta name="description" content="國小五年級國語第十課《山中寄情》互動學習網頁：透過動畫、中文語音導讀與隨堂練習，一起欣賞王維《送別》與韋應物《秋夜寄丘員外》。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='%23f0b45a'%3E山%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:7%;top:13%;--d:1.6">山中相送罷，日暮掩柴扉</span>
+    <span style="right:8%;top:17%;--d:1.9">春草明年綠，王孫歸不歸</span>
+    <span style="left:5%;bottom:20%;--d:2.2">懷君屬秋夜，散步詠涼天</span>
+    <span style="right:6%;bottom:15%;--d:2.5">空山松子落，幽人應未眠</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>第十課：山中寄情</h1>
+  <p class="kicker">國小五年級國語 · 唐詩互動學習</p>
+  <p class="lede">跟著動畫與中文語音導讀，一起走進王維與韋應物的山林世界，體會詩中真摯的友情與思念。</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">開始學習<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="回到封面" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>第十課：山中寄情</strong></a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['山中寄情 · 兩首唐詩欣賞', [
+      ['王維《送別》', 3],
+      ['韋應物《秋夜寄丘員外》', 3],
+    ]],
+  ],
+  hues: ['#f0b45a', '#86c9e8'],
+});
+</script>
+</body>
+</html>

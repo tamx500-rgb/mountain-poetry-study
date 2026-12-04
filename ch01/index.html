@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王維《送別》— 第十課：山中寄情</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: '王維《送別》', minutes: 3, language: 'zh', next: '../ch02/' };
+
+/* ---------- chapter drawing helpers ---------- */
+const txt = (p, str, x, y, t0, { size = 32, fill = COL.chalk, anchor = 'middle', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0, .5);
+  return e;
+};
+
+const tagChip = (p, x, y, word, meaning, t0, accent = COL.task) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -195, y: -36, width: 390, height: 72, rx: 14, fill: COL.panel, stroke: accent, 'stroke-width': 2.5 }, g);
+  T(g, word, { x: -165, y: 10, size: 28, fill: accent, anchor: 'start', weight: 700 });
+  T(g, meaning, { x: -45, y: 9, size: 24, fill: COL.chalk, anchor: 'start', weight: 500 });
+  tw(g, { o: 1, y: y - 6 }, t0, .5, out);
+  return g;
+};
+
+const drawMountains = (p, t0, tint = '#2b4039', backTint = '#22332d') => {
+  const back = path(p, 'M0 780 Q280 540 560 720 Q880 480 1220 710 Q1430 580 1600 730 L1600 900 L0 900 Z',
+    { fill: backTint, stroke: 'none' }, { o: 0 });
+  const front = path(p, 'M0 820 Q220 650 470 790 Q780 610 1120 780 Q1380 640 1600 800 L1600 900 L0 900 Z',
+    { fill: tint, stroke: 'none' }, { o: 0 });
+  show(back, t0, .6);
+  show(front, t0 + .15, .6);
+};
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', '課程介紹', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '第十課 · 山中寄情（一）', { x: 800, y: 310, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '《送別》', { x: 800, y: 420, size: 96, weight: 700, fill: '#f0b45a', anchor: 'middle' });
+    T(g, '作者：唐 王維', { x: 800, y: 510, size: 36, fill: COL.chalk, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const sub = txt(scene, '跟著王維走進傍晚的山林，感受他送別朋友的不捨心情', 800, 610, m('sub'), { size: 30, fill: COL.dim });
+    tw(g, { o: 0, y: -20 }, D - .8, .7);
+    hide(sub, D - .8, .7);
+  }],
+
+  ['poet', '認識作者：王維', (m) => {
+    const p = panel(0);
+    header(p, '認識詩人', .15);
+    const card = G(p, { x: 800, y: 310, o: 0 });
+    mk('rect', { x: -560, y: -110, width: 1120, height: 220, rx: 24, fill: COL.panel, stroke: '#f0b45a', 'stroke-width': 2.5 }, card);
+    T(card, '王維（西元 699 年 — 759 年）', { x: 0, y: -42, size: 40, weight: 700, fill: '#f0b45a', anchor: 'middle' });
+    T(card, '唐朝著名的山水田園詩人，作品多描繪恬淡寧靜的生活', { x: 0, y: 25, size: 28, fill: COL.chalk, anchor: 'middle' });
+    tw(card, { o: 1, y: 300 }, .2, .6, out);
+
+    // 四項專長標籤
+    const skills = ['詩', '琴', '書', '畫'];
+    skills.forEach((sk, i) => {
+      const b = G(p, { x: 470 + i * 220, y: 500, o: 0, s: .7 });
+      mk('circle', { cx: 0, cy: 0, r: 48, fill: '#283d36', stroke: '#86c9e8', 'stroke-width': 3 }, b);
+      T(b, sk, { x: 0, y: 14, size: 40, weight: 700, fill: '#86c9e8', anchor: 'middle' });
+      tw(b, { o: 1, s: 1 }, m('paint') + i * .22, .45, back);
+    });
+
+    // 名言金句
+    const q = G(p, { x: 800, y: 660, o: 0 });
+    mk('rect', { x: -340, y: -46, width: 680, height: 92, rx: 18, fill: '#283d36', stroke: '#f3c95c', 'stroke-width': 2.5 }, q);
+    T(q, '「詩中有畫，畫中有詩」', { x: 0, y: 12, size: 38, weight: 700, fill: '#f3c95c', anchor: 'middle' });
+    tw(q, { o: 1, y: 650 }, m('quote'), .6, out);
+  }],
+
+  ['scene1', '山中相送罷，日暮掩柴扉', (m) => {
+    const p = panel(0);
+    drawMountains(p, .15, '#2b3b36', '#212e2a');
+
+    // 夕陽
+    const sun = mk('circle', { cx: 360, cy: 500, r: 78, fill: '#eb8f5b' }, p);
+    put(sun, { o: 0, y: -30 });
+    tw(sun, { o: .9, y: 0 }, .2, .8);
+    tw(sun, { y: 95, c_fill: '#d46348' }, m('dusk'), 2.0, soft);
+
+    // 詩句呈現
+    txt(p, '山中相送罷，日暮掩柴扉。', 800, 175, m('line1'), { size: 54, weight: 700, fill: '#f3c95c' });
+
+    // 簡陋木屋與柴扉（木門）
+    const house = G(p, { x: 1100, y: 590, o: 0 });
+    mk('path', { d: 'M-150 -40 L0 -145 L150 -40 Z', fill: '#5b4b3a', stroke: COL.chalk, 'stroke-width': 2.5 }, house);
+    mk('rect', { x: -120, y: -40, width: 240, height: 150, fill: '#3f352c', stroke: COL.chalk, 'stroke-width': 2.5 }, house);
+    // 門框
+    mk('rect', { x: -36, y: 10, width: 72, height: 100, fill: '#1b2421' }, house);
+    // 柴扉門板（會關上）
+    const door = G(house, { x: -36, y: 10, o: 1 });
+    mk('rect', { x: 0, y: 0, width: 72, height: 100, fill: '#8a6642', stroke: '#f0b45a', 'stroke-width': 2.5 }, door);
+    mk('line', { x1: 24, y1: 0, x2: 24, y2: 100, stroke: '#5b4024', 'stroke-width': 2 }, door);
+    mk('line', { x1: 48, y1: 0, x2: 48, y2: 100, stroke: '#5b4024', 'stroke-width': 2 }, door);
+    mk('line', { x1: 0, y1: 35, x2: 72, y2: 35, stroke: '#5b4024', 'stroke-width': 3 }, door);
+    put(door, { x: -85, o: .8 });
+    show(house, m('leave'), .6);
+
+    // 朋友遠離的小點與詩人
+    const friend = mk('circle', { cx: 660, cy: 660, r: 16, fill: '#86c9e8' }, p);
+    put(friend, { o: 0 });
+    tw(friend, { o: 1 }, m('leave'), .4);
+    tw(friend, { x: -240, y: -40, s: .4, o: 0 }, m('leave') + .4, 2.2, soft);
+
+    // 關門動作
+    tw(door, { x: 0, o: 1 }, m('door'), 1.1, io);
+
+    // 重點注釋標籤
+    tagChip(p, 350, 310, '罷', '完畢（送走朋友後）', m('leave'));
+    tagChip(p, 780, 310, '掩', '關上', m('door'), '#86c9e8');
+    tagChip(p, 1210, 310, '柴扉', '樹枝木幹做的簡陋門', m('door') + .3, '#f0b45a');
+
+    // 心情小結
+    txt(p, '獨自關上柴門 → 寫出送別後的孤單心情', 800, 415, m('mood'), { size: 30, fill: '#f4a48c', weight: 600 });
+  }],
+
+  ['q1', '隨堂小測驗', (m) => {
+    const p = panel(0);
+    drawMountains(p, .1, '#263631', '#1e2a26');
+    txt(p, '山中相送罷，日暮掩「柴扉」。', 800, 260, .2, { size: 48, weight: 700, fill: '#f3c95c' });
+    txt(p, '想一想，詩人在傍晚時分關上的「柴扉」是什麼？', 800, 360, .3, { size: 30, fill: COL.dim });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-door',
+      prompt: ['請問《送別》中的「柴扉」是指什麼？'],
+      build: choice(
+        [
+          ['以樹枝木幹做成的簡陋木門'],
+          ['宮殿裡鑲金的華麗大門'],
+          ['山林裡用石頭堆成的圍牆'],
+        ],
+        0,
+        '答對了！「柴扉」是用樹枝或木條做成的門，用來形容詩人簡樸的家。',
+        [
+          null,
+          '再想一想，王維是山水田園詩人，過著恬淡簡樸的生活，不會是華麗大門喔！',
+          '「扉」是指門扇，不是圍牆喔！再試試看。',
+        ]
+      ),
+    }], done)
+  }],
+
+  ['scene2', '春草明年綠，王孫歸不歸？', (m) => {
+    const p = panel(0);
+    drawMountains(p, .15, '#2b4739', '#21362c');
+
+    txt(p, '春草明年綠，王孫歸不歸？', 800, 175, m('line2'), { size: 54, weight: 700, fill: '#8fd6b0' });
+
+    // 春草一片片長出來
+    const grassSpots = [260, 360, 480, 620, 760, 900, 1040, 1180, 1320];
+    grassSpots.forEach((gx, i) => {
+      const blade = path(p, `M${gx} 760 Q${gx - 18} 690 ${gx - 28} 660 M${gx} 760 Q${gx + 4} 670 ${gx + 6} 640 M${gx} 760 Q${gx + 22} 695 ${gx + 34} 670`,
+        { fill: 'none', stroke: '#8fd6b0', 'stroke-width': 5, 'stroke-linecap': 'round' }, { d: 0 });
+      draw(blade, m('grass') + i * .08, .6, out);
+    });
+
+    // 對比圖卡：確定 vs 不確定
+    const leftBox = G(p, { x: 460, y: 380, o: 0 });
+    mk('rect', { x: -250, y: -95, width: 500, height: 190, rx: 20, fill: COL.panel, stroke: '#8fd6b0', 'stroke-width': 3 }, leftBox);
+    T(leftBox, '春草明年綠', { x: 0, y: -25, size: 36, weight: 700, fill: '#8fd6b0', anchor: 'middle' });
+    T(leftBox, '有固定的時間（確定會再綠）', { x: 0, y: 40, size: 26, fill: COL.chalk, anchor: 'middle' });
+    tw(leftBox, { o: 1, y: 370 }, m('grass'), .6, out);
+
+    const rightBox = G(p, { x: 1140, y: 380, o: 0 });
+    mk('rect', { x: -250, y: -95, width: 500, height: 190, rx: 20, fill: COL.panel, stroke: '#f0b45a', 'stroke-width': 3 }, rightBox);
+    T(rightBox, '王孫歸不歸？', { x: 0, y: -25, size: 36, weight: 700, fill: '#f0b45a', anchor: 'middle' });
+    T(rightBox, '「王孫」是對友人的尊稱（不確定何時回來）', { x: 0, y: 40, size: 24, fill: COL.chalk, anchor: 'middle' });
+    tw(rightBox, { o: 1, y: 370 }, m('ask'), .6, out);
+
+    txt(p, '兩者強烈對比 → 表達對朋友的看重與深深盼望', 800, 560, m('contrast'), { size: 32, fill: '#f3c95c', weight: 600 });
+  }],
+
+  ['wrap', '重點整理', (m) => {
+    const p = panel(0);
+    header(p, '《送別》學習重點整理', .15);
+    const points = [
+      ['生活取材：送走朋友後獨自關上柴門，表現孤單與不捨。', 'w1', '#f0b45a'],
+      ['景情對比：春草明年準時再綠，但朋友卻不知何時歸來。', 'w2', '#8fd6b0'],
+      ['真誠情意：短短二十個字，深刻傳達出對友人的看重與盼望。', 'w3', '#86c9e8'],
+    ];
+    points.forEach(([str, mark, col], i) => {
+      const g = G(p, { x: -20, y: 290 + i * 165, o: 0 });
+      mk('circle', { cx: 220, cy: -10, r: 30, fill: col }, g);
+      T(g, String(i + 1), { x: 220, y: 2, size: 32, fill: COL.board, weight: 700, anchor: 'middle' });
+      T(g, str, { x: 280, y: 2, size: 34, weight: 600, fill: COL.chalk, anchor: 'start' });
+      tw(g, { o: 1, x: 0 }, m(mark), .6, out);
+    });
+  }],
+
+  ['final1', '課後練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'p-wangsun',
+        prompt: ['在王維的《送別》中，「王孫歸不歸？」的「王孫」是指誰？'],
+        build: choice(
+          [
+            ['對即將離去的好朋友的尊稱'],
+            ['住在山裡的小動物'],
+            ['國王的孫子'],
+          ],
+          0,
+          '答對了！在這裡「王孫」是詩人對好朋友的尊稱。',
+          [
+            null,
+            '不是小動物喔！這是人與人之間的送別詩。',
+            '雖然字面有「王」和「孫」，但在這首詩裡是對友人的尊稱喔！',
+          ]
+        ),
+      },
+      {
+        id: 'p-feeling',
+        prompt: ['詩人為什麼寫「春草明年綠，王孫歸不歸？」呢？'],
+        build: choice(
+          [
+            ['因為春草一定會再綠，對比朋友不知何時回來，表達深深的盼望'],
+            ['因為他很喜歡在山裡拔草和種草'],
+            ['因為他害怕明年春天不會再來了'],
+          ],
+          0,
+          '太棒了！用大自然的確定，對比朋友歸期的不確定，更能看出詩人的期待與思念。',
+          [
+            null,
+            '詩人不是在談種草，而是藉由春草想起明年，進而詢問朋友何時回來。',
+            '春天一定會再來，所以青草明年一定會綠，詩人擔心的是朋友什麼時候才回來喔！',
+          ]
+        ),
+      },
+    ], done, '課後練習')
+  }],
+
+  ['finish', '完成學習', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

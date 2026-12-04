@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韋應物《秋夜寄丘員外》— 第十課：山中寄情</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: '韋應物《秋夜寄丘員外》', minutes: 3, language: 'zh' };
+
+/* ---------- chapter drawing helpers ---------- */
+const txt = (p, str, x, y, t0, { size = 32, fill = COL.chalk, anchor = 'middle', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0, .5);
+  return e;
+};
+
+const tagChip = (p, x, y, word, meaning, t0, accent = '#86c9e8') => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: -200, y: -36, width: 400, height: 72, rx: 14, fill: COL.panel, stroke: accent, 'stroke-width': 2.5 }, g);
+  T(g, word, { x: -170, y: 10, size: 28, fill: accent, anchor: 'start', weight: 700 });
+  T(g, meaning, { x: -30, y: 9, size: 24, fill: COL.chalk, anchor: 'start', weight: 500 });
+  tw(g, { o: 1, y: y - 6 }, t0, .5, out);
+  return g;
+};
+
+const drawNightMountains = (p, t0) => {
+  const back = path(p, 'M0 780 Q280 540 560 720 Q880 480 1220 710 Q1430 580 1600 730 L1600 900 L0 900 Z',
+    { fill: '#1d2738', stroke: 'none' }, { o: 0 });
+  const front = path(p, 'M0 820 Q220 650 470 790 Q780 610 1120 780 Q1380 640 1600 800 L1600 900 L0 900 Z',
+    { fill: '#253348', stroke: 'none' }, { o: 0 });
+  show(back, t0, .6);
+  show(front, t0 + .15, .6);
+};
+
+/* ---------- beats ---------- */
+const BEATS = [
+  ['intro', '課程介紹', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '第十課 · 山中寄情（二）', { x: 800, y: 310, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '《秋夜寄丘員外》', { x: 800, y: 420, size: 88, weight: 700, fill: '#86c9e8', anchor: 'middle' });
+    T(g, '作者：唐 韋應物', { x: 800, y: 510, size: 36, fill: COL.chalk, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const sub = txt(scene, '在安靜的秋夜裡，聽見松果落地的聲音，想起遠方的好朋友', 800, 610, m('sub'), { size: 30, fill: COL.dim });
+    tw(g, { o: 0, y: -20 }, D - .8, .7);
+    hide(sub, D - .8, .7);
+  }],
+
+  ['poet', '認識作者：韋應物', (m) => {
+    const p = panel(0);
+    header(p, '認識詩人與題目', .15);
+
+    const card = G(p, { x: 800, y: 290, o: 0 });
+    mk('rect', { x: -560, y: -100, width: 1120, height: 200, rx: 24, fill: COL.panel, stroke: '#86c9e8', 'stroke-width': 2.5 }, card);
+    T(card, '韋應物（西元 737 年 — 830 年？）', { x: 0, y: -35, size: 40, weight: 700, fill: '#86c9e8', anchor: 'middle' });
+    T(card, '唐朝著名山水田園詩人，擅長用簡潔的詩句寫出真誠的情感', { x: 0, y: 28, size: 28, fill: COL.chalk, anchor: 'middle' });
+    tw(card, { o: 1, y: 280 }, .2, .6, out);
+
+    // 心境標籤
+    const mood = G(p, { x: 480, y: 520, o: 0, s: .85 });
+    mk('rect', { x: -240, y: -70, width: 480, height: 140, rx: 20, fill: '#223142', stroke: '#8fd6b0', 'stroke-width': 2.5 }, mood);
+    T(mood, '詩風特色', { x: 0, y: -18, size: 26, fill: '#8fd6b0', anchor: 'middle', weight: 700 });
+    T(mood, '清靜閒適、情感真誠', { x: 0, y: 30, size: 32, fill: COL.chalk, anchor: 'middle', weight: 600 });
+    tw(mood, { o: 1, s: 1 }, m('calm'), .55, back);
+
+    // 丘員外說明
+    const friend = G(p, { x: 1120, y: 520, o: 0, s: .85 });
+    mk('rect', { x: -240, y: -70, width: 480, height: 140, rx: 20, fill: '#223142', stroke: '#f3c95c', 'stroke-width': 2.5 }, friend);
+    T(friend, '誰是「丘員外」？', { x: 0, y: -18, size: 26, fill: '#f3c95c', anchor: 'middle', weight: 700 });
+    T(friend, '詩人在山中隱居的好朋友', { x: 0, y: 30, size: 32, fill: COL.chalk, anchor: 'middle', weight: 600 });
+    tw(friend, { o: 1, s: 1 }, m('friend'), .55, back);
+  }],
+
+  ['scene1', '懷君屬秋夜，散步詠涼天', (m) => {
+    const p = panel(0);
+    drawNightMountains(p, .15);
+
+    // 秋夜明月與星星
+    const moon = mk('circle', { cx: 1280, cy: 230, r: 62, fill: '#f3c95c' }, p);
+    put(moon, { o: 0, s: .8 });
+    tw(moon, { o: .92, s: 1 }, .2, .9, out);
+
+    [[240, 140], [420, 95], [640, 130], [980, 110], [1130, 165], [1450, 140]].forEach(([sx, sy], i) => {
+      const star = mk('circle', { cx: sx, cy: sy, r: 3.5, fill: '#f3c95c' }, p);
+      put(star, { o: 0 });
+      tw(star, { o: .75 }, .3 + i * .12, .5);
+    });
+
+    // 詩句
+    txt(p, '懷君屬秋夜，散步詠涼天。', 800, 175, m('line1'), { size: 54, weight: 700, fill: '#86c9e8' });
+
+    // 詩人散步剪影（沿著山徑緩緩散步）
+    const poetWalk = G(p, { x: 360, y: 690, o: 0 });
+    mk('circle', { cx: 0, cy: -64, r: 18, fill: '#86c9e8' }, poetWalk);
+    mk('path', { d: 'M-18 -40 Q0 -44 18 -40 L24 22 L-24 22 Z', fill: '#5b8ea8' }, poetWalk);
+    mk('line', { x1: -8, y1: 22, x2: -14, y2: 58, stroke: '#86c9e8', 'stroke-width': 6, 'stroke-linecap': 'round' }, poetWalk);
+    mk('line', { x1: 8, y1: 22, x2: 14, y2: 58, stroke: '#86c9e8', 'stroke-width': 6, 'stroke-linecap': 'round' }, poetWalk);
+    show(poetWalk, m('autumn'), .5);
+    tw(poetWalk, { x: 780 }, m('walk'), 3.8, lin);
+
+    // 語譯與注釋
+    tagChip(p, 460, 320, '屬', '正值（剛好在這個時候）', m('autumn'), '#f3c95c');
+    tagChip(p, 1080, 320, '詠', '歌唱、輕聲吟唱', m('walk'), '#86c9e8');
+    txt(p, '在微涼的秋夜一邊散步、一邊吟詠，懷念遠方的你', 800, 445, m('walk') + .5, { size: 30, fill: '#f4a48c', weight: 600 });
+  }],
+
+  ['q1', '隨堂小測驗', () => {
+    const p = panel(0);
+    drawNightMountains(p, .1);
+    txt(p, '懷君「屬」秋夜，散步詠涼天。', 800, 260, .2, { size: 48, weight: 700, fill: '#86c9e8' });
+    txt(p, '空山松子落，「幽人」應未眠。', 800, 345, .3, { size: 48, weight: 700, fill: '#8fd6b0' });
+  }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-youren',
+      prompt: ['請問詩中的「屬」和「幽人」，分別是什麼意思？'],
+      build: choice(
+        [
+          ['「屬」是正值，「幽人」指隱居山林的丘員外'],
+          ['「屬」是屬於，「幽人」指害怕黑夜的人'],
+          ['「屬」是看見，「幽人」指在城市裡做官的人'],
+        ],
+        0,
+        '答對了！「屬秋夜」是正值秋天的夜晚；「幽人」是指隱居在山林中的丘員外。',
+        [
+          null,
+          '再仔細想一想，「幽人」是指過著清幽生活、隱居在山林中的友人喔！',
+          '詩人是在山林裡想念隱居的友人，不是在城市裡喔！',
+        ]
+      ),
+    }], done)
+  }],
+
+  ['scene2', '空山松子落，幽人應未眠', (m) => {
+    const p = panel(0);
+    drawNightMountains(p, .15);
+
+    txt(p, '空山松子落，幽人應未眠。', 800, 175, m('line2'), { size: 54, weight: 700, fill: '#8fd6b0' });
+
+    // 左側大松樹
+    const tree = G(p, { x: 340, y: 580, o: 0 });
+    mk('rect', { x: -16, y: -90, width: 32, height: 220, fill: '#5b4024' }, tree);
+    mk('polygon', { points: '-130,-60 0,-230 130,-60', fill: '#2c5e43' }, tree);
+    mk('polygon', { points: '-105,-140 0,-290 105,-140', fill: '#357352' }, tree);
+    show(tree, .2, .6);
+
+    // 松果（松子）落下與聲波漣漪
+    const pine = mk('circle', { cx: 430, cy: 480, r: 10, fill: '#d49a59' }, p);
+    put(pine, { o: 0 });
+    tw(pine, { o: 1 }, m('pine'), .2);
+    tw(pine, { y: 240 }, m('pine') + .2, 1.3, io);
+
+    // 落地的聲音波紋
+    [1, 2].forEach((n, idx) => {
+      const ring = mk('ellipse', { cx: 430, cy: 720, rx: 14, ry: 5, fill: 'none', stroke: '#8fd6b0', 'stroke-width': 2.5 }, p);
+      put(ring, { o: 0, s: .5 });
+      tw(ring, { o: .85, s: 1.5 + idx * .9 }, m('pine') + 1.45 + idx * .2, .7, out);
+      tw(ring, { o: 0 }, m('pine') + 2.15 + idx * .2, .5);
+    });
+
+    // 右側遠方山屋燈火（代表朋友還沒睡）
+    const cabin = G(p, { x: 1180, y: 635, o: 0 });
+    mk('path', { d: 'M-110 -30 L0 -105 L110 -30 Z', fill: '#3b4d5e' }, cabin);
+    mk('rect', { x: -85, y: -30, width: 170, height: 105, fill: '#2c3947', stroke: '#86c9e8', 'stroke-width': 2 }, cabin);
+    const win = mk('rect', { x: -24, y: 0, width: 48, height: 48, rx: 6, fill: '#f3c95c' }, cabin);
+    put(win, { o: .3 });
+    show(cabin, m('think'), .6);
+    tw(win, { o: 1 }, m('think') + .4, .8);
+
+    tagChip(p, 780, 330, '松子落地', '以微小的聲音，襯托山林的安靜', m('pine') + .5, '#8fd6b0');
+    tagChip(p, 1180, 440, '幽人應未眠', '猜想遠方的朋友應該也還沒睡', m('think') + .4, '#f3c95c');
+  }],
+
+  ['wrap', '重點整理', (m) => {
+    const p = panel(0);
+    header(p, '《秋夜寄丘員外》學習重點整理', .15);
+    const points = [
+      ['秋夜懷人：散步吟詩時想起遠方好友，點出季節與心情。', 'w1', '#86c9e8'],
+      ['以動襯靜：用松子落地的細微聲響，凸顯山林夜晚的寂靜。', 'w2', '#8fd6b0'],
+      ['深厚掛念：簡短二十字，將思念表露在對友人未眠的猜想中。', 'w3', '#f3c95c'],
+    ];
+    points.forEach(([str, mark, col], i) => {
+      const g = G(p, { x: -20, y: 290 + i * 165, o: 0 });
+      mk('circle', { cx: 220, cy: -10, r: 30, fill: col }, g);
+      T(g, String(i + 1), { x: 220, y: 2, size: 32, fill: COL.board, weight: 700, anchor: 'middle' });
+      T(g, str, { x: 280, y: 2, size: 34, weight: 600, fill: COL.chalk, anchor: 'start' });
+      tw(g, { o: 1, x: 0 }, m(mark), .6, out);
+    });
+  }],
+
+  ['final1', '課後練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'p-sound',
+        prompt: ['詩中寫「空山松子落」，主要是想表現什麼樣的氣氛？'],
+        build: choice(
+          [
+            ['山林夜晚非常安靜，連松果落地的微弱聲音都聽得見'],
+            ['山裡刮起很大的颱風，把樹枝都吹斷了'],
+            ['詩人肚子餓了，想在山裡找松果吃'],
+          ],
+          0,
+          '答對了！連這麼小聲的松子落地都聽得清楚，可見山裡有多麼安靜。',
+          [
+            null,
+            '詩中的夜晚是微涼而清靜的，不是颱風天喔！',
+            '詩人是在懷念朋友，不是在找食物喔！',
+          ]
+        ),
+      },
+      {
+        id: 'p-compare',
+        prompt: ['《送別》和《秋夜寄丘員外》這兩首詩，有什麼共同點？'],
+        build: choice(
+          [
+            ['都透過山林景物，表達對好朋友真摯的友情與思念'],
+            ['都是在描寫春天百花盛開的熱鬧景象'],
+            ['都在介紹山裡的動物和植物名稱'],
+          ],
+          0,
+          '恭喜你答對了！兩首詩都是藉著山林的景色（山中寄情），把對友人的思念寫得深情又動人。',
+          [
+            null,
+            '《送別》寫傍晚和春草，《秋夜寄丘員外》寫秋夜，都不是熱鬧的百花盛開喔！',
+            '它們都不是自然科普詩，而是抒發對朋友的友情與思念喔！',
+          ]
+        ),
+      },
+    ], done, '課後練習')
+  }],
+
+  ['finish', '完成學習', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>
