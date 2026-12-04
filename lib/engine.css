@@ -50,11 +50,11 @@ button[hidden] { display: none; }
 
 /* Question cards inside the picture. */
 .card { position: absolute; padding: 20px 26px; border-radius: 20px; background: color-mix(in srgb, var(--panel) 97%, transparent); border: 1.5px solid var(--edge); border-inline-start: 7px solid var(--quiz); box-shadow: 0 14px 44px rgba(0, 0, 0, .35); }
-.card.band { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "pic head body acts" "pic fb body acts"; column-gap: 28px; align-items: center; align-content: center; min-height: 150px; }
+.card.band { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "pic head acts" "pic body acts" "pic fb acts"; column-gap: 28px; row-gap: 12px; align-items: center; align-content: center; min-height: 150px; }
 .band .mascot { grid-area: pic; }
-.band .head { grid-area: head; align-self: end; }
+.band .head { grid-area: head; align-self: center; }
 .band .fb { grid-area: fb; align-self: start; }
-.band .body { grid-area: body; }
+.band .body { grid-area: body; width: 100%; }
 .band .acts { grid-area: acts; }
 .side .mascot { float: inline-end; margin-block: -2px 6px; margin-inline: 10px -4px; }
 .kicker { margin: 0 0 4px; font-size: 20px; font-weight: 600; color: var(--quiz); }
@@ -211,7 +211,9 @@ svg.m { display: inline-block; overflow: visible; }
 .screen .prompt { font-size: 40px; font-weight: 600; }
 .screen .body { margin-top: 30px; }
 .card.screen { display: flex; flex-direction: column; }
-.screen .head { order: 1; } .screen .body { order: 2; }
+.screen .head { order: 1; max-width: 1280px; width: 100%; } .screen .body { order: 2; max-width: 1280px; width: 100%; }
+.screen .opts { flex-direction: column; gap: 14px; width: 100%; }
+.screen .opt { width: 100%; justify-content: flex-start; text-align: start; padding: 14px 28px; border-radius: 16px; }
 .screen .fb { order: 3; max-width: min(1080px, calc(var(--sw, 1600px) - 140px)); margin: 26px 0 0; font-size: 24px; }   /* feedback right under the answers */
 /* Practice screens: the bottom 130 px hold the buttons. Long answers scroll inside the body, so the feedback under
    them stays in view after a wrong answer adds a 'why' line to each row. */
